@@ -1,0 +1,65 @@
+{% comment %}
+══════════════════════════════════════════════════════════════════════
+PROMO BANNER — MoviePal sponsor poster (inline, non-blocking)
+Usage:
+  {% include 'movies/components/promo_banner.html' with variant='a' %}
+variant: a | b | c | d  → static/img/promo/moviepal-<variant>.webp
+Whole poster links to the MoviePal URL below. Small "Ad" tag + dismiss (×);
+dismissing hides ALL banners for the rest of the browser session
+(sessionStorage) so it never nags.
+Natural sizes (used for width/height so the page doesn't jump on load):
+  a 1280x655 · b 1280x512 · c 1280x640 · d 1280x512
+══════════════════════════════════════════════════════════════════════
+{% endcomment %}
+{% load static %}
+<div class="w2d-promo" data-promo
+     style="margin:18px auto;max-width:{{ max_width|default:'880px' }};padding:0 {{ pad|default:'0' }};">
+  <div class="w2d-promo-box">
+    <a href="https://moviepal-app.pages.dev/r/WATCH2D" target="_blank"
+       rel="sponsored nofollow noopener" aria-label="MoviePal — The Ultimate Shop for Movie Lovers. Shop now"
+       class="w2d-promo-link">
+      <img src="{% static 'img/promo/moviepal-'|add:variant|add:'.webp' %}"
+           alt="MoviePal — movie merch, collectibles, apparel and gifts. Shop now"
+           width="1280"
+           height="{% if variant == 'a' %}655{% elif variant == 'c' %}640{% else %}512{% endif %}"
+           loading="lazy" decoding="async">
+    </a>
+    <span class="w2d-promo-tag">Ad</span>
+    <button type="button" class="w2d-promo-x" aria-label="Hide ads" data-promo-close>&times;</button>
+  </div>
+</div>
+<style>
+  .w2d-promo-box { position: relative; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 6px 22px rgba(0,0,0,.28); border: 1px solid rgba(212,175,55,.35);
+    background: #0b0b0d; transition: transform .25s ease, box-shadow .25s ease; }
+  .w2d-promo-box:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,175,55,.25); }
+  .w2d-promo-link { display: block; line-height: 0; }
+  .w2d-promo-link img { width: 100%; height: auto; display: block; }
+  .w2d-promo-tag { position: absolute; left: 8px; top: 8px; font: 700 .58rem/1 system-ui,sans-serif;
+    letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.8);
+    background: rgba(0,0,0,.55); padding: 3px 6px; border-radius: 4px; pointer-events: none; }
+  .w2d-promo-x { position: absolute; right: 8px; top: 8px; width: 22px; height: 22px; border: 0;
+    border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 15px; line-height: 22px;
+    text-align: center; cursor: pointer; padding: 0; opacity: .75; }
+  .w2d-promo-x:hover { opacity: 1; background: rgba(0,0,0,.8); }
+  .w2d-promo.w2d-promo-hidden { display: none; }
+</style>
+<script>
+(function () {
+  var KEY = 'w2d_promo_hidden';
+  function hidden() { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function hideAll() {
+    document.querySelectorAll('[data-promo]').forEach(function (n) { n.classList.add('w2d-promo-hidden'); });
+  }
+  if (hidden()) hideAll();
+  var me = document.currentScript && document.currentScript.previousElementSibling;
+  // previousElementSibling is the <style>; its previous sibling is the banner.
+  var box = me && me.previousElementSibling;
+  if (!box) return;
+  var x = box.querySelector('[data-promo-close]');
+  if (x) x.addEventListener('click', function () {
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    hideAll();
+  });
+})();
+</script>

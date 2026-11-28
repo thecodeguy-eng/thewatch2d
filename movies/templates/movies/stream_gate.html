@@ -276,6 +276,9 @@
     </a>
   </div>
 
+  {# ── Promo banner — below the player (never over it) ── #}
+  {% include 'movies/components/promo_banner.html' with variant='c' %}
+
   {# ── Related movies ── #}
   {% if related_movies %}
   <div class="pt-2">

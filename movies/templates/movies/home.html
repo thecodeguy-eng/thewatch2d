@@ -522,6 +522,9 @@
   </div>
   {% endif %}
 
+  {# ═══ PROMO BANNER 1 — after the first content row, once the visitor is engaged ═══ #}
+  <div class="row-s">{% include 'movies/components/promo_banner.html' with variant='c' max_width='1100px' %}</div>
+
   {# ═══ MOST POPULAR — split Movies / TV Shows, RT homepage style ═══ #}
   {% if trending_movies_list or trending_series_list %}
   <div class="row-s">
@@ -606,6 +609,9 @@
     </div>
   </div>
   {% endif %}
+
+  {# ═══ PROMO BANNER 2 — mid-page, before the long grids ═══ #}
+  <div class="row-s">{% include 'movies/components/promo_banner.html' with variant='b' max_width='1100px' %}</div>
 
   {# ═══ ONGOING SERIES GRID ═══ #}
   {% if ongoing_series %}

@@ -702,6 +702,11 @@
         </script>
 
       {% include 'movies/components/ratings_summary.html' %}
+
+  {# Promo banner — right after the download buttons, where attention is highest #}
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    {% include 'movies/components/promo_banner.html' with variant='a' %}
+  </div>
   <!-- ═══════════════════════════════════════════════
      CAST / DIRECTOR / WRITERS / PRODUCERS  (TMDB-enriched)
   ════════════════════════════════════════════════ -->
@@ -812,6 +817,10 @@
   <!-- ═══════════════════════════════════════════════
      RELATED MOVIES
   ════════════════════════════════════════════════ -->
+{# Promo banner — below cast, before related titles #}
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+  {% include 'movies/components/promo_banner.html' with variant='d' %}
+</div>
 {% if related_movies %}
 <section class="container mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-4">
   <div class="flex items-center justify-between mb-4 sm:mb-5">

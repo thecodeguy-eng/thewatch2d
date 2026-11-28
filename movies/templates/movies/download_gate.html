@@ -466,6 +466,9 @@
   </div>
   {% endif %}
 
+  {# ── Promo banner — visitor is waiting on the countdown, so this gets seen without blocking anything ── #}
+  {% include 'movies/components/promo_banner.html' with variant='d' %}
+
   {# ── Related movies ── #}
   {% if related_movies %}
   <div class="pt-2">
