@@ -9,9 +9,6 @@
 {% block canonical_block %}<link rel="canonical" href="{{ request.build_absolute_uri }}" />{% endblock %}
 {% block og_type %}website{% endblock %}
 
-{% block popunder_scripts %}
-  {% include 'movies/components/ad_gate.html' with interval_ms=60000 %}
-{% endblock %}
 {% block og_title %}Watch2D – Free Movie Downloads & Streaming{% endblock %}
 {% block og_description %}Download & stream movies, anime, K-Dramas, Nollywood & Hollywood series free in HD.{% endblock %}
 {% block og_url %}{{ request.build_absolute_uri }}{% endblock %}

@@ -69,10 +69,6 @@
 
 {% block og_image %}{% if movie.image_url %}{{ movie.image_url }}{% else %}{% static 'images/default-poster.jpg' %}{% endif %}{% endblock %}
 
-{% block popunder_scripts %}
-  {# Shows right on page load (immediate=True), then every 30s after. #}
-  {% include 'movies/components/ad_gate.html' with interval_ms=30000 immediate=True %}
-{% endblock %}
 
 {# JSON-LD is rendered inside {% block content %} at the top — see below #}
 

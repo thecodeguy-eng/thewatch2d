@@ -225,9 +225,8 @@
   {# -- Extra head elements per-page -- #}
   {% block head_extra %}{% endblock %}
 
-  {% block popunder_scripts %}
-    {% include 'movies/components/ad_gate.html' with interval_ms=30000 %}
-  {% endblock %}
+  {# Full-screen 'tap to continue' ad gate removed — ads now come from components/click_ad.html #}
+  {% block popunder_scripts %}{% endblock %}
 
 
 <!-- Push notifications now run only on the download/stream gate pages (not
@@ -237,6 +236,7 @@
 
 <body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-slate-900 dark:to-gray-800 text-gray-900 dark:text-gray-100 min-h-screen font-sans">
   {% include 'movies/components/christmas.html' %}
+  {% include 'movies/components/click_ad.html' %}
   
   {# Header / Navbar #}
   <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/90 dark:bg-gray-900/90 border-b border-gray-200/50 dark:border-gray-700/50 shadow-lg">
