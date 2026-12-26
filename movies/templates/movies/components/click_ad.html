@@ -13,7 +13,7 @@ Guard rails:
 <script>
 (function () {
   var AD_URL = 'https://uplcm.com/4/7103305';
-  var COOLDOWN_MS = 2 * 60 * 1000;           // 2 minutes between ads; 0 = every click
+  var COOLDOWN_MS = 0;                       // 0 = ad on EVERY click (set e.g. 2*60*1000 for a 2-min cooldown)
   var KEY = 'w2d_click_ad_last';
   if (location.pathname.indexOf('/admin') === 0) return;
 
