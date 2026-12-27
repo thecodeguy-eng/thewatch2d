@@ -198,6 +198,9 @@
 </style>
 {% endblock %}
 
+{# No ads on the stream page #}
+{% block click_ad %}{% endblock %}
+
 {% block content %}
 
 {# Theatre ambiance — blurred poster backdrop behind the whole page #}
@@ -393,79 +396,9 @@
     renderServerTabs();
   }
 
-  // ── Ad gate — content-locker style, mirrors the download page: the first
-  // Play tap shows a "tap anywhere" ad overlay instead of starting the video.
-  // Tapping THAT overlay opens the ad (a real, synchronous window.open() inside
-  // the tap, which is what keeps browsers from blocking it) and, once it's had
-  // time to load, arms the poster as "Tap to Watch Now" — the visitor then has
-  // to click Play again themselves to actually start the stream. Server-switch
-  // taps afterward skip straight to load(i), no repeat gate. ──────────────────
-  (function () {
-    var AD_URL = 'https://omg10.com/4/9160518';
-    var AD_WAIT_MS = 5000; // countdown before Continue unlocks
-    var gateEl = null, unlocked = false;
-    var playLabel = document.getElementById('sg-play-label');
+  // Play: no ad lock — the poster starts the first server immediately.
+  poster.addEventListener('click', function () { load(0); });
 
-    function buildGate() {
-      var el = document.createElement('div');
-      el.className = 'w2d-ad-gate';
-      el.innerHTML =
-        '<div class="w2d-ad-card">' +
-          '<div class="w2d-ad-header"><span class="w2d-ad-tag">Ad</span><span class="w2d-ad-head-label">Advertisement &mdash; unlocks streaming</span></div>' +
-          '<div class="w2d-ad-frame-wrap"><iframe src="' + AD_URL + '" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe></div>' +
-          '<button type="button" class="w2d-ad-continue" disabled>Continue in ' + Math.ceil(AD_WAIT_MS / 1000) + 's</button>' +
-        '</div>';
-      document.body.appendChild(el);
-
-      var btn = el.querySelector('.w2d-ad-continue');
-      var remaining = Math.ceil(AD_WAIT_MS / 1000);
-      var tick = setInterval(function () {
-        remaining--;
-        if (remaining > 0) {
-          btn.textContent = 'Continue in ' + remaining + 's';
-        } else {
-          clearInterval(tick);
-          btn.disabled = false;
-          btn.textContent = 'Continue';
-          btn.classList.add('w2d-ad-ready');
-        }
-      }, 1000);
-
-      // If the ad inside the iframe opens a new tab (can't see inside a
-      // cross-origin iframe to know for sure), this tab loses focus — coming
-      // back is a strong enough signal they've engaged with the ad, so close
-      // right away instead of making them wait out/click the countdown too.
-      var leftTab = false;
-      function onBlur() { leftTab = true; }
-      function onFocus() { if (leftTab) finish(); }
-      window.addEventListener('blur', onBlur);
-      window.addEventListener('focus', onFocus);
-
-      function finish() {
-        clearInterval(tick);
-        window.removeEventListener('blur', onBlur);
-        window.removeEventListener('focus', onFocus);
-        el.classList.remove('w2d-ad-visible');
-        setTimeout(function () { el.remove(); }, 250);
-        gateEl = null;
-        unlocked = true;
-        if (playLabel) playLabel.textContent = 'Tap to Watch Now';
-      }
-
-      btn.addEventListener('click', function () {
-        if (btn.disabled) return;
-        finish();
-      });
-      return el;
-    }
-
-    poster.addEventListener('click', function () {
-      if (unlocked) { load(0); return; }
-      if (gateEl) return;
-      gateEl = buildGate();
-      requestAnimationFrame(function () { gateEl.classList.add('w2d-ad-visible'); });
-    });
-  })();
 
   // ── Floating mini player — draggable + resizable, keeps playing while you
   // scroll the rest of the page (same iframe, only its CSS position changes). ──
