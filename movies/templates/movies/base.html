@@ -1555,7 +1555,7 @@
   {% block extra_js %}{% endblock %}
 
   {# Review-prompt popup (shared with anime/main) — asks users for a Google review #}
-  {% include 'partials/review_popup.html' %}
+  {% block review_popup %}{% include 'partials/review_popup.html' %}{% endblock %}
 
   {# Global sign-in/sign-up modal — any .js-open-auth element opens it #}
   {% include 'movies/components/auth_modal.html' %}
