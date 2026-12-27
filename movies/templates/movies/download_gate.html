@@ -108,6 +108,9 @@
 </style>
 {% endblock %}
 
+{# This page uses the popunder tag below, so skip the site-wide click ad here (no double ads on one click) #}
+{% block click_ad %}{% endblock %}
+
 {% block content %}
 
 {# Popunder ad (zone 12424165) — download gate only #}
@@ -135,6 +138,17 @@
 </svg>
 
 <div class="container mx-auto px-4 lg:px-6 py-3 max-w-2xl">
+
+  {# ── Heads-up: explains the ad tab so visitors don't think the download is broken ── #}
+  <div role="note" style="display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:11px 13px;border-radius:12px;
+       background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(239,68,68,.10));border:1px solid rgba(245,158,11,.45);">
+    <span style="font-size:1.15rem;line-height:1.2;">⚠️</span>
+    <div style="font-size:.8rem;line-height:1.45;">
+      <strong style="display:block;font-size:.85rem;margin-bottom:2px;">Quick heads-up before you download</strong>
+      When you tap <strong>Download</strong>, a <strong>new tab with an ad may open</strong>. That's normal — it's what keeps Watch2D free.
+      Simply <strong>close that tab</strong>, come back here and <strong>tap Download again</strong> — your download will then start.
+    </div>
+  </div>
 
   {# ── Movie identity strip — back button folded in, one card instead of two ── #}
   <div class="flex items-center gap-4 p-3 mb-3
@@ -562,14 +576,8 @@
       .replace('dark:border-gray-600/25','dark:border-green-700/25');
   }
 
-  /* Prevent ad scripts swallowing download button clicks */
-  function stopAdOnBtn(el) {
-    ['click','mousedown','touchstart','pointerdown'].forEach(function(evt) {
-      el.addEventListener(evt, function(e){ e.stopPropagation(); }, { capture: true });
-    });
-  }
-  stopAdOnBtn(btnGo);
-  stopAdOnBtn(btnFallback);
+  // (Clicks on the download buttons are NOT blocked from the page's popunder
+  //  tag any more — it needs to see them to open its ad in a new tab.)
 
   // (Full-screen "Advertisement / Continue" popup removed — ads now come from click_ad.html)
 

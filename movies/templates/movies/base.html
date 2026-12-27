@@ -236,7 +236,7 @@
 
 <body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-slate-900 dark:to-gray-800 text-gray-900 dark:text-gray-100 min-h-screen font-sans">
   {% include 'movies/components/christmas.html' %}
-  {% include 'movies/components/click_ad.html' %}
+  {% block click_ad %}{% include 'movies/components/click_ad.html' %}{% endblock %}
   
   {# Header / Navbar #}
   <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/90 dark:bg-gray-900/90 border-b border-gray-200/50 dark:border-gray-700/50 shadow-lg">
