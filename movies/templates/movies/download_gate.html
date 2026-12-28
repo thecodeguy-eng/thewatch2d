@@ -148,7 +148,8 @@
     <div style="font-size:.8rem;line-height:1.45;">
       <strong style="display:block;font-size:.85rem;margin-bottom:2px;">Quick heads-up before you download</strong>
       When you tap <strong>Download</strong>, a <strong>new tab with an ad may open</strong>. That's normal — it's what keeps Watch2D free.
-      Simply <strong>close that tab</strong>, come back here and <strong>tap Download again</strong> — your download will then start.
+      Just <strong>close that tab</strong> and come back here — your download will <strong>start automatically</strong>.
+      (If it doesn't, tap <strong>Download</strong> once more.)
     </div>
   </div>
 
@@ -590,6 +591,37 @@
 
     if (finalUrl) {
       btnGo.href = finalUrl;
+
+      // ── One-tap download that survives the ad tab ─────────────────────────
+      // The popunder opens an ad in a new tab on the tap. So we take over the
+      // click: if an ad tab opens (this page goes hidden), we wait for the
+      // visitor to come back and THEN start the download automatically; if no
+      // ad opens, the download starts right away. Exactly one download per tap.
+      // (Only for resolved direct links — landing pages keep normal behaviour.)
+      if (finalUrl !== LANDING_URL) {
+        var dlUrl = finalUrl, pendingDl = false, clickedAt = 0, startedThisTap = false;
+        var startDownload = function () {
+          if (startedThisTap) return;
+          startedThisTap = true; pendingDl = false;
+          window.location.assign(dlUrl);   // file is served as an attachment → downloads, page stays
+        };
+        btnGo.removeAttribute('target');
+        btnGo.addEventListener('click', function (e) {
+          e.preventDefault();
+          clickedAt = Date.now(); startedThisTap = false; pendingDl = false;
+          setTimeout(function () {
+            if (startedThisTap || pendingDl) return;
+            if (document.hidden) { pendingDl = true; } else { startDownload(); }
+          }, 900);
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            if (clickedAt && !startedThisTap && Date.now() - clickedAt < 8000) pendingDl = true;
+          } else if (pendingDl) {
+            setTimeout(startDownload, 400);
+          }
+        });
+      }
       var lower    = finalUrl.toLowerCase();
       var isDirect = ['.mp4','.mkv','.webm','.avi','.mov','.zip','.rar']
                        .some(function(e){ return lower.indexOf(e) !== -1; })
