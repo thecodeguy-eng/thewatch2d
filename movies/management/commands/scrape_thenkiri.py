@@ -164,6 +164,7 @@ AD_DOMAINS = [
     'getdirectbonus.com',
     'push-sdk.com',
     'go.getdirectbonus.com',
+    'demper.org',   # 9jarocks 'DOWNLOAD FAST SERVER' ad redirect — not a file
 ]
 
 # Download domains and keywords for fallback link detection
