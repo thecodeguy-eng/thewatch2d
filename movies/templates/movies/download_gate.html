@@ -644,8 +644,11 @@
     cnum.textContent = '✓';
     cnum.style.color = '#22c55e';
     if (csub) csub.style.display = 'none';
-    statusMsg.textContent   = finalUrl ? 'Your download is ready!' : 'Link unavailable.';
-    statusMsg.style.color   = finalUrl ? '#22c55e' : '#ef4444';
+    var hostTrouble = !!(finalUrl && LANDING_URL && finalUrl === LANDING_URL);
+    statusMsg.textContent   = !finalUrl ? 'Link unavailable.'
+                            : hostTrouble ? "The file host isn't giving us a direct link right now. Tap the button to open its page — or try again in a few minutes."
+                            : 'Your download is ready!';
+    statusMsg.style.color   = !finalUrl ? '#ef4444' : hostTrouble ? '#f59e0b' : '#22c55e';
     statusMsg.style.fontWeight = '700';
 
     // Reveal the broken-link report widget now that the user can test the link
